@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sorriso Vivo – Clínica Odontológica</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ivory: #FAF8F5;
+    --cream: #F2EDE6;
+    --sage: #8BA888;
+    --sage-dark: #5E7A5C;
+    --charcoal: #2B2B2B;
+    --warm-gray: #7A7570;
+    --gold: #C9A96E;
+    --white: #FFFFFF;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--ivory);
+    color: var(--charcoal);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 60px;
+    background: rgba(250,248,245,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(139,168,136,0.2);
+    transition: padding 0.3s ease;
+  }
+
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    font-weight: 600;
+    color: var(--charcoal);
+    letter-spacing: 0.02em;
+  }
+
+  .nav-logo span { color: var(--sage-dark); }
+
+  .nav-links {
+    display: flex;
+    gap: 36px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    color: var(--warm-gray);
+    font-size: 0.85rem;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
+
+  .nav-links a:hover { color: var(--sage-dark); }
+
+  .nav-cta {
+    background: var(--sage-dark);
+    color: var(--white) !important;
+    padding: 10px 24px;
+    border-radius: 2px;
+    transition: background 0.3s !important;
+  }
+
+  .nav-cta:hover { background: var(--charcoal) !important; color: var(--white) !important; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 80px;
+  }
+
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px 60px 80px 60px;
+    position: relative;
+  }
+
+  .hero-label {
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--sage-dark);
+    margin-bottom: 24px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.2s forwards;
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 5vw, 5.5rem);
+    font-weight: 300;
+    line-height: 1.1;
+    color: var(--charcoal);
+    margin-bottom: 28px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.4s forwards;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--sage-dark);
+  }
+
+  .hero-desc {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: var(--warm-gray);
+    max-width: 420px;
+    margin-bottom: 48px;
+    font-weight: 300;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.6s forwards;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.8s forwards;
+  }
+
+  .btn-primary {
+    display: inline-block;
+    background: var(--sage-dark);
+    color: var(--white);
+    padding: 16px 40px;
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 2px;
+    transition: all 0.3s;
+    font-weight: 500;
+  }
+
+  .btn-primary:hover {
+    background: var(--charcoal);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 32px rgba(43,43,43,0.2);
+  }
+
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--charcoal);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    transition: gap 0.3s;
+  }
+
+  .btn-ghost:hover { gap: 16px; color: var(--sage-dark); }
+
+  .hero-right {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-right img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    opacity: 0;
+    animation: fadeIn 1s 0.3s forwards;
+  }
+
+  .hero-badge {
+    position: absolute;
+    bottom: 48px;
+    left: -24px;
+    background: var(--white);
+    padding: 20px 28px;
+    border-radius: 4px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.12);
+    opacity: 0;
+    animation: fadeUp 0.8s 1s forwards;
+  }
+
+  .hero-badge .badge-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.2rem;
+    font-weight: 600;
+    color: var(--sage-dark);
+    line-height: 1;
+  }
+
+  .hero-badge .badge-text {
+    font-size: 0.75rem;
+    color: var(--warm-gray);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-top: 4px;
+  }
+
+  /* SOBRE */
+  .sobre {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    background: var(--cream);
+  }
+
+  .sobre-img {
+    position: relative;
+    min-height: 520px;
+  }
+
+  .sobre-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .sobre-content {
+    padding: 80px 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .section-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+    font-weight: 500;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 3vw, 3.2rem);
+    font-weight: 300;
+    line-height: 1.2;
+    margin-bottom: 24px;
+    color: var(--charcoal);
+  }
+
+  .section-body {
+    font-size: 0.95rem;
+    line-height: 1.9;
+    color: var(--warm-gray);
+    font-weight: 300;
+    margin-bottom: 32px;
+  }
+
+  .stats-row {
+    display: flex;
+    gap: 40px;
+    margin-top: 8px;
+  }
+
+  .stat-item .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.4rem;
+    font-weight: 600;
+    color: var(--sage-dark);
+  }
+
+  .stat-item .stat-label {
+    font-size: 0.75rem;
+    color: var(--warm-gray);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  /* SERVIÇOS */
+  .servicos {
+    padding: 100px 60px;
+    background: var(--ivory);
+  }
+
+  .servicos-header {
+    text-align: center;
+    max-width: 560px;
+    margin: 0 auto 64px;
+  }
+
+  .servicos-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    background: var(--cream);
+  }
+
+  .servico-card {
+    background: var(--white);
+    padding: 48px 36px;
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .servico-card::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 0; height: 3px;
+    background: var(--sage-dark);
+    transition: width 0.4s ease;
+  }
+
+  .servico-card:hover::before { width: 100%; }
+  .servico-card:hover { transform: translateY(-4px); box-shadow: 0 24px 60px rgba(0,0,0,0.08); }
+
+  .servico-icon {
+    width: 52px;
+    height: 52px;
+    background: var(--cream);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 24px;
+    font-size: 1.4rem;
+    transition: background 0.3s;
+  }
+
+  .servico-card:hover .servico-icon { background: var(--sage-dark); }
+
+  .servico-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-weight: 600;
+    margin-bottom: 12px;
+    color: var(--charcoal);
+  }
+
+  .servico-card p {
+    font-size: 0.88rem;
+    line-height: 1.8;
+    color: var(--warm-gray);
+    font-weight: 300;
+  }
+
+  /* DEPOIMENTOS */
+  .depoimentos {
+    padding: 100px 60px;
+    background: var(--sage-dark);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .depoimentos::before {
+    content: '"';
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 40rem;
+    line-height: 0.7;
+    position: absolute;
+    top: 0; left: 40px;
+    color: rgba(255,255,255,0.04);
+    pointer-events: none;
+  }
+
+  .depoimentos .section-label { color: var(--gold); }
+  .depoimentos .section-title { color: var(--white); text-align: center; }
+
+  .depoimentos-header { text-align: center; max-width: 480px; margin: 0 auto 60px; }
+
+  .dep-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .dep-card {
+    background: rgba(255,255,255,0.07);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,0.12);
+    padding: 36px;
+    border-radius: 4px;
+    transition: background 0.3s;
+  }
+
+  .dep-card:hover { background: rgba(255,255,255,0.12); }
+
+  .dep-stars { color: var(--gold); margin-bottom: 16px; font-size: 0.9rem; }
+
+  .dep-text {
+    font-size: 0.92rem;
+    line-height: 1.8;
+    color: rgba(255,255,255,0.8);
+    font-weight: 300;
+    font-style: italic;
+    margin-bottom: 24px;
+  }
+
+  .dep-author {
+    font-weight: 500;
+    color: var(--white);
+    font-size: 0.85rem;
+    letter-spacing: 0.05em;
+  }
+
+  .dep-role {
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.5);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-top: 4px;
+  }
+
+  /* CTA */
+  .cta {
+    padding: 120px 60px;
+    background: var(--cream);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    position: relative;
+  }
+
+  .cta-ornament {
+    width: 1px;
+    height: 60px;
+    background: var(--gold);
+    margin: 0 auto 40px;
+  }
+
+  .cta h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.4rem, 4vw, 4rem);
+    font-weight: 300;
+    line-height: 1.2;
+    max-width: 620px;
+    margin-bottom: 20px;
+  }
+
+  .cta p {
+    color: var(--warm-gray);
+    font-weight: 300;
+    font-size: 1rem;
+    margin-bottom: 48px;
+    max-width: 440px;
+  }
+
+  .cta-buttons { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
+
+  .btn-whatsapp {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: #25D366;
+    color: var(--white);
+    padding: 16px 36px;
+    border-radius: 2px;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: all 0.3s;
+  }
+
+  .btn-whatsapp:hover { background: #128C7E; transform: translateY(-2px); box-shadow: 0 12px 32px rgba(37,211,102,0.3); }
+
+  /* CONTATO */
+  .contato {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: var(--charcoal);
+  }
+
+  .contato-info {
+    padding: 80px 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .contato-info .section-label { color: var(--gold); }
+  .contato-info .section-title { color: var(--white); }
+  .contato-info .section-body { color: rgba(255,255,255,0.6); }
+
+  .contato-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    margin-top: 24px;
+  }
+
+  .contato-icon {
+    width: 40px;
+    height: 40px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .contato-item-text p { color: rgba(255,255,255,0.9); font-size: 0.9rem; margin-bottom: 2px; }
+  .contato-item-text span { color: rgba(255,255,255,0.4); font-size: 0.8rem; }
+
+  .contato-map {
+    background: #1a1a1a;
+    min-height: 400px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .contato-map img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.6;
+    filter: grayscale(100%);
+  }
+
+  /* FOOTER */
+  footer {
+    background: #1C1C1C;
+    padding: 40px 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+
+  footer .logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    color: var(--white);
+    font-weight: 600;
+  }
+
+  footer .logo span { color: var(--sage); }
+
+  footer p {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.3);
+    letter-spacing: 0.05em;
+  }
+
+  footer .footer-links {
+    display: flex;
+    gap: 24px;
+    list-style: none;
+  }
+
+  footer .footer-links a {
+    color: rgba(255,255,255,0.4);
+    text-decoration: none;
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
+
+  footer .footer-links a:hover { color: var(--sage); }
+
+  /* MOBILE MENU */
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    padding: 4px;
+  }
+
+  .hamburger span {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: var(--charcoal);
+    transition: all 0.3s;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    nav { padding: 16px 24px; }
+    .nav-links, .nav-cta { display: none; }
+    .hamburger { display: flex; }
+
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-left { padding: 60px 24px 48px; }
+    .hero-right { min-height: 360px; }
+    .hero-badge { left: 16px; bottom: 16px; }
+
+    .sobre { grid-template-columns: 1fr; }
+    .sobre-img { min-height: 300px; }
+    .sobre-content { padding: 48px 24px; }
+    .stats-row { gap: 24px; }
+
+    .servicos { padding: 64px 24px; }
+    .servicos-grid { grid-template-columns: 1fr; gap: 2px; }
+
+    .depoimentos { padding: 64px 24px; }
+    .dep-grid { grid-template-columns: 1fr; }
+
+    .cta { padding: 80px 24px; }
+
+    .contato { grid-template-columns: 1fr; }
+    .contato-info { padding: 48px 24px; }
+    .contato-map { min-height: 250px; }
+
+    footer { flex-direction: column; gap: 20px; text-align: center; padding: 32px 24px; }
+    footer .footer-links { flex-wrap: wrap; justify-content: center; }
+  }
+</style>
+</head>
+<body>
+
+<nav id="navbar">
+  <div class="nav-logo">Sorriso<span>Vivo</span></div>
+  <ul class="nav-links">
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#servicos">Serviços</a></li>
+    <li><a href="#depoimentos">Depoimentos</a></li>
+    <li><a href="#contato" class="nav-cta">Agendar</a></li>
+  </ul>
+  <div class="hamburger" onclick="toggleMenu(this)">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-left">
+    <p class="hero-label">Clínica Odontológica · Desde 2010</p>
+    <h1 class="hero-title">Seu sorriso<br>merece o <em>melhor</em><br>cuidado</h1>
+    <p class="hero-desc">Tratamentos modernos, ambiente acolhedor e uma equipe que realmente se importa com a sua saúde bucal. Bem-vindo à Sorriso Vivo.</p>
+    <div class="hero-actions">
+      <a href="https://wa.me/5500000000000" class="btn-primary">Agendar consulta</a>
+      <a href="#servicos" class="btn-ghost">Ver serviços →</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=900&auto=format&fit=crop&q=80" alt="Clínica moderna">
+    <div class="hero-badge">
+      <div class="badge-num">98%</div>
+      <div class="badge-text">pacientes satisfeitos</div>
+    </div>
+  </div>
+</section>
+
+<!-- SOBRE -->
+<section class="sobre" id="sobre">
+  <div class="sobre-img reveal">
+    <img src="https://images.unsplash.com/photo-1609840114035-3c981b3f7a39?w=800&auto=format&fit=crop&q=80" alt="Equipe odontológica">
+  </div>
+  <div class="sobre-content reveal">
+    <p class="section-label">Sobre a clínica</p>
+    <h2 class="section-title">Tecnologia e humanidade lado a lado</h2>
+    <p class="section-body">Fundada em 2010 em Ribeirão das Palmas, a Sorriso Vivo nasceu com um propósito claro: oferecer odontologia de excelência sem abrir mão do acolhimento. Nossos profissionais são especializados e constantemente atualizados com as melhores técnicas do mercado.</p>
+    <p class="section-body">Usamos equipamentos digitais de última geração para diagnósticos precisos e tratamentos mais rápidos e confortáveis. Aqui, cada detalhe é pensado para que você se sinta seguro e bem cuidado.</p>
+    <div class="stats-row">
+      <div class="stat-item">
+        <div class="stat-num">14+</div>
+        <div class="stat-label">Anos de experiência</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">3.200</div>
+        <div class="stat-label">Pacientes atendidos</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">8</div>
+        <div class="stat-label">Especialistas</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVIÇOS -->
+<section class="servicos" id="servicos">
+  <div class="servicos-header reveal">
+    <p class="section-label">Nossos serviços</p>
+    <h2 class="section-title">Cuidado completo para toda a família</h2>
+  </div>
+  <div class="servicos-grid">
+    <div class="servico-card reveal">
+      <div class="servico-icon">🦷</div>
+      <h3>Implante Dental</h3>
+      <p>Recupere a função e a estética do seu sorriso com implantes de titânio de alta qualidade e técnica minimamente invasiva.</p>
+    </div>
+    <div class="servico-card reveal">
+      <div class="servico-icon">✨</div>
+      <h3>Clareamento</h3>
+      <p>Clareamento dental a laser com resultado imediato e visível. Saia da clínica com um sorriso até 8 tons mais branco.</p>
+    </div>
+    <div class="servico-card reveal">
+      <div class="servico-icon">😊</div>
+      <h3>Ortodontia</h3>
+      <p>Aparelhos metálicos, estéticos e alinhadores invisíveis (Invisalign). Dentes alinhados com planejamento digital personalizado.</p>
+    </div>
+    <div class="servico-card reveal">
+      <div class="servico-icon">💎</div>
+      <h3>Lentes de Contato</h3>
+      <p>Facetas de porcelana ultrafinas que transformam o sorriso com naturalidade. Sem desgaste excessivo do dente natural.</p>
+    </div>
+    <div class="servico-card reveal">
+      <div class="servico-icon">🛡️</div>
+      <h3>Periodontia</h3>
+      <p>Tratamento especializado de gengiva e prevenção da doença periodontal. Saúde bucal começa pela base.</p>
+    </div>
+    <div class="servico-card reveal">
+      <div class="servico-icon">👶</div>
+      <h3>Odontopediatria</h3>
+      <p>Consultório pensado para as crianças, com atendimento lúdico e gentil. Criar o hábito saudável desde cedo.</p>
+    </div>
+  </div>
+</section>
+
+<!-- DEPOIMENTOS -->
+<section class="depoimentos" id="depoimentos">
+  <div class="depoimentos-header reveal">
+    <p class="section-label">Depoimentos</p>
+    <h2 class="section-title">O que nossos pacientes dizem</h2>
+  </div>
+  <div class="dep-grid">
+    <div class="dep-card reveal">
+      <div class="dep-stars">★★★★★</div>
+      <p class="dep-text">Fiz meu implante aqui e foi a melhor decisão. A Dra. Camila é incrível, super cuidadosa. Nem senti dor no pós-operatório. Recomendo muito!</p>
+      <div class="dep-author">Fernanda Oliveira</div>
+      <div class="dep-role">Paciente desde 2021</div>
+    </div>
+    <div class="dep-card reveal">
+      <div class="dep-stars">★★★★★</div>
+      <p class="dep-text">Trago meus dois filhos aqui e eles adoram. O atendimento com crianças é extraordinário. A clínica tem um jeito de tornar tudo tranquilo e divertido.</p>
+      <div class="dep-author">Rodrigo Mendes</div>
+      <div class="dep-role">Paciente desde 2019</div>
+    </div>
+    <div class="dep-card reveal">
+      <div class="dep-stars">★★★★★</div>
+      <p class="dep-text">Fiz o clareamento e fiquei apaixonada no resultado. Saí de lá com um sorriso completamente diferente. Ambiente moderno e toda a equipe muito atenciosa.</p>
+      <div class="dep-author">Luciana Castro</div>
+      <div class="dep-role">Paciente desde 2022</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta" id="agendar">
+  <div class="cta-ornament"></div>
+  <h2 class="reveal">Pronto para transformar seu sorriso?</h2>
+  <p class="reveal">Agende sua consulta de avaliação agora. A primeira avaliação é gratuita e sem compromisso.</p>
+  <div class="cta-buttons reveal">
+    <a href="https://wa.me/5500000000000?text=Olá!%20Gostaria%20de%20agendar%20uma%20consulta%20na%20Sorriso%20Vivo." class="btn-whatsapp">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.488"/></svg>
+      Agendar via WhatsApp
+    </a>
+    <a href="tel:0000000000" class="btn-primary">Ligar agora</a>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section class="contato" id="contato">
+  <div class="contato-info">
+    <p class="section-label">Localização</p>
+    <h2 class="section-title" style="color:var(--white)">Estamos em Ribeirão das Palmas</h2>
+    <p class="section-body" style="color:rgba(255,255,255,0.55)">Fácil acesso, estacionamento próprio e horários flexíveis para caber na sua rotina.</p>
+    <div class="contato-item">
+      <div class="contato-icon">📍</div>
+      <div class="contato-item-text">
+        <p>Av. das Orquídeas, 1.240 – Sala 12</p>
+        <span>Centro, Ribeirão das Palmas – MG</span>
+      </div>
+    </div>
+    <div class="contato-item">
+      <div class="contato-icon">🕐</div>
+      <div class="contato-item-text">
+        <p>Seg a Sex: 8h – 19h</p>
+        <span>Sáb: 8h – 13h</span>
+      </div>
+    </div>
+    <div class="contato-item">
+      <div class="contato-icon">📞</div>
+      <div class="contato-item-text">
+        <p>(00) 9 9000-0000</p>
+        <span>WhatsApp disponível</span>
+      </div>
+    </div>
+  </div>
+  <div class="contato-map">
+    <img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=800&auto=format&fit=crop&q=80" alt="Localização">
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="logo">Sorriso<span>Vivo</span></div>
+  <p>© 2024 Sorriso Vivo Clínica Odontológica. Todos os direitos reservados.</p>
+  <ul class="footer-links">
+    <li><a href="#home">Início</a></li>
+    <li><a href="#servicos">Serviços</a></li>
+    <li><a href="#contato">Contato</a></li>
+  </ul>
+</footer>
+
+<script>
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+    });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => observer.observe(el));
+
+  // Sticky nav shrink
+  window.addEventListener('scroll', () => {
+    const nav = document.getElementById('navbar');
+    if (window.scrollY > 60) {
+      nav.style.padding = '12px 60px';
+      nav.style.boxShadow = '0 4px 24px rgba(0,0,0,0.06)';
+      return;
+    }
+    nav.style.padding = '20px 60px';
+    nav.style.boxShadow = 'none';
+  });
+
+  function toggleMenu(btn) {
+    btn.classList.toggle('active');
+  }
+</script>
+</body>
+</html>
